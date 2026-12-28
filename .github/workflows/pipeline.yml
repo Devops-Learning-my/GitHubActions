@@ -1,20 +1,14 @@
-name: java build pipeline
-on: 
-    push:
-        branches:
-              - main
+name: running a pipeline of java code
+on:
+  push:
+    branches:
+      - main
 
 jobs:
-    pipeline:
-      runs-on: ubuntu-latest
-      steps:
-          - name: check java version
-            run: java -version
-          - name: checkout the code
-            uses: actions/checkout@v4
-          - name: check the number of files
-            run: ls -l
-          - name: compiling the java code
-            run: javac Test.java
-          - name: running the java code
-            run: java Test.java 
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+      - name: running the java code
+        run: java Test
