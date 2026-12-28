@@ -10,5 +10,7 @@ jobs:
     steps:
       - name: checkout code
         uses: actions/checkout@v4
+      - name: Compile the code
+        run: javac Test.java
       - name: running the java code
-        run: java Test
+        run: java Test.java
